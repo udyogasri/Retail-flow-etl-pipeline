@@ -4,13 +4,23 @@
 
 ## Architecture & Tech Stack
 
-- **Frontend (`frontend/`)**: React 18, TypeScript, Vite, Material UI, Recharts, Axios, Vitest + React Testing Library
-- **Backend REST API (`backend/`)**: FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic
+- **Frontend (`frontend/`)**: React 18, TypeScript, Vite, Material UI, Recharts, Axios, interactive SVG **Pipeline DAG & Stage Graph** (`PipelineDagGraph.tsx`), Vitest + React Testing Library
+- **Backend REST API (`backend/`)**: FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic (including live stage telemetry endpoint `GET /api/pipelines/{pipeline_id}/graph`)
 - **Standalone ETL Engine (`etl/`)**: Python 3.12, Pandas, Pandera, SQLAlchemy Core, HTTPX
 - **Orchestration (`airflow/`)**: Apache Airflow 2.10 (`LocalExecutor`) with 4 DAGs and failure/retry callbacks
-- **Data Warehouse (`database/`, `dbt/`)**: PostgreSQL 16 (`raw`, `staging`, `analytics`, `operations`, `dbt_staging`, `dbt_marts`) + dbt Core (`dbt-postgres`)
+- **Data Warehouse (`database/`, `dbt/`)**: PostgreSQL (`raw`, `staging`, `analytics`, `operations`, `dbt_staging`, `dbt_marts`) + dbt Core (`dbt-postgres`)
 - **Simulated External Feed (`backend/mock_source_api/`)**: Paginated external REST sales feed supporting `updated_since` watermarks
-- **Infrastructure (`docker/`, `docker-compose.yml`)**: Containerized multi-service deployment
+- **Infrastructure (`docker/`, `docker-compose.yml`)**: Containerized multi-service deployment plus native Windows non-Docker launch scripts
+
+## Live UI & Visual DAG Preview
+
+### Platform Overview Dashboard
+![RetailFlow Dashboard Overview](docs/images/dashboard-overview.png)
+
+### Interactive Pipeline DAG & Stage Graph (Runs Without Docker)
+Inspect pipeline topology, per-stage row telemetry (`In` / `Out` / `Rejected`), incremental skips, Pandera/FK quarantine paths, dbt marts status, and task logs directly in **Pipelines** and **Execution History**:
+
+![RetailFlow Interactive Pipeline DAG Graph](docs/images/pipeline-dag-graph.png)
 
 ## Quick Start with Docker Compose
 
@@ -44,7 +54,13 @@
 ### Run Without Docker (Windows Native Stack)
 - Start isolated local PostgreSQL (`127.0.0.1:5439`), Mock Sales API (`8001`), FastAPI Backend (`8000`), and React Frontend (`5173`): `start-retailflow-local.bat`
 - Stop native services cleanly without deleting `retailflow.local/pgdata`: `stop-retailflow-local.bat`
-- Note: Apache Airflow (`8080`) requires Linux/WSL/Docker and is omitted in local non-Docker mode.
+- Run dbt models & tests against local PostgreSQL (`5439`):
+  ```powershell
+  $env:POSTGRES_HOST="127.0.0.1"; $env:POSTGRES_PORT="5439"; $env:POSTGRES_USER="retailflow"; $env:POSTGRES_PASSWORD="retailflow_dev_password"; $env:POSTGRES_DB="retailflow"
+  .venv\Scripts\dbt.exe run --project-dir dbt --profiles-dir dbt
+  .venv\Scripts\dbt.exe test --project-dir dbt --profiles-dir dbt
+  ```
+- Note: Apache Airflow (`8080`) requires Linux/WSL/Docker and is omitted in local non-Docker mode (the built-in **Pipeline DAG & Stage Graph** in the React UI provides live stage visualization without Docker).
 
 ### Python Backend, ETL & Airflow Tests
 ```bash
