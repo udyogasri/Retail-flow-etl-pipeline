@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned, email-validated, and deduplicated customer staging view built from raw JSONB."
+    columns:
+      - name: customer_id
+        description: "Unique business identifier for a customer."
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Lowercased and regex-validated email address."
+        tests:
+          - not_null
+      - name: full_name
+        description: "Title-cased standardized full name."
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: "Cleaned, price-validated, and deduplicated product staging view built from raw JSONB."
+    columns:
+      - name: product_id
+        description: "Unique product SKU identifier."
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        tests:
+          - not_null
+      - name: category
+        tests:
+          - not_null
+
+  - name: stg_sales
+    description: "Cleaned, date-standardized, and deduplicated sales order lines built from raw JSONB."
+    columns:
+      - name: order_line_key
+        description: "Unique surrogate natural key combining order_id and product_id."
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+      - name: order_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["pending", "processing", "shipped", "completed", "cancelled", "refunded"]

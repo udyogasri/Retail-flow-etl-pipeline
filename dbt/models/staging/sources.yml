@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Immutable raw source tables populated by the Python ETL extraction layer."
+    tables:
+      - name: raw_orders
+        description: "Raw sales orders landed as JSONB payloads from CSV, JSON, and REST API sources."
+        columns:
+          - name: id
+            tests:
+              - not_null
+          - name: run_id
+            tests:
+              - not_null
+      - name: raw_customers
+        description: "Raw customer master payloads landed from CSV and JSON files."
+      - name: raw_products
+        description: "Raw product catalog payloads landed from CSV and JSON files."
+
+  - name: analytics
+    schema: analytics
+    description: "Python ETL star schema tables validated alongside dbt ELT marts."
+    tables:
+      - name: fact_sales
+        description: "Transaction-grain sales fact table populated by Python ETL."
+        columns:
+          - name: order_line_key
+            tests:
+              - unique
+              - not_null
+      - name: dim_customer
+        description: "Customer dimension table populated by Python ETL."
+        columns:
+          - name: customer_id
+            tests:
+              - unique
+              - not_null
+      - name: dim_product
+        description: "Product dimension table populated by Python ETL."
+        columns:
+          - name: product_id
+            tests:
+              - unique
+              - not_null

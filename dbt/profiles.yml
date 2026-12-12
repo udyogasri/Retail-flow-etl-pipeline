@@ -1,0 +1,13 @@
+retailflow:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'postgres') }}"
+      user: "{{ env_var('POSTGRES_USER', 'retailflow') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'retailflow_dev_password') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'retailflow') }}"
+      schema: dbt_staging
+      threads: 4
+      keepalives_idle: 0

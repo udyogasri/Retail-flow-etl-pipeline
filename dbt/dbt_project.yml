@@ -1,0 +1,27 @@
+name: "retailflow"
+version: "1.0.0"
+config-version: 2
+
+profile: "retailflow"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  retailflow:
+    staging:
+      +schema: dbt_staging
+      +materialized: view
+      +tags: ["staging", "elt"]
+    marts:
+      +schema: dbt_marts
+      +materialized: table
+      +tags: ["marts", "analytics"]

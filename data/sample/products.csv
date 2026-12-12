@@ -1,0 +1,22 @@
+product_id,product_name,category,subcategory,brand,unit_price,unit_cost,is_active,updated_at
+PROD-1001,Wireless Noise-Canceling Headphones,Electronics,Audio,SoundCore,149.99,72.00,true,2026-01-05T09:00:00+00:00
+PROD-1002,4K USB-C Docking Station,Electronics,Accessories,Anker,189.00,95.00,true,2026-01-06T09:00:00+00:00
+PROD-1003,Mechanical Tactile Keyboard,Electronics,Peripherals,Keychron,119.50,55.00,true,2026-01-07T09:00:00+00:00
+PROD-1004,Ergonomic Vertical Mouse,Electronics,Peripherals,LogiTech,79.99,34.00,true,2026-01-08T09:00:00+00:00
+PROD-1005,Merino Wool Crew Sweater,Apparel,Tops,NordicWear,89.00,38.00,true,2026-01-09T09:00:00+00:00
+PROD-1006,All-Weather Running Jacket,Apparel,Outerwear,StridePro,129.00,54.00,true,2026-01-10T09:00:00+00:00
+PROD-1007,Organic Cotton Chino Pants,Apparel,Bottoms,EverThread,68.00,26.00,true,2026-01-11T09:00:00+00:00
+PROD-1008,Espresso Precision Grinder,Home & Kitchen,Coffee,Breva,229.00,115.00,true,2026-01-12T09:00:00+00:00
+PROD-1009,Cast Iron Dutch Oven 5Qt,Home & Kitchen,Cookware,HearthCraft,139.00,62.00,true,2026-01-13T09:00:00+00:00
+PROD-1010,Smart HEPA Air Purifier,Home & Kitchen,Appliances,PureAir,199.00,98.00,true,2026-01-14T09:00:00+00:00
+PROD-1011,Carbon Fiber Trail Poles,Sports,Hiking,PeakGear,95.00,41.00,true,2026-01-15T09:00:00+00:00
+PROD-1012,Insulated Stainless Bottle 32oz,Sports,Hydration,HydroPeak,36.00,12.50,true,2026-01-16T09:00:00+00:00
+PROD-1013,Non-Slip Natural Yoga Mat,Sports,Fitness,ZenForm,64.00,24.00,true,2026-01-17T09:00:00+00:00
+PROD-1014,Vitamin C Barrier Serum,Beauty,Skincare,LumaLab,48.00,14.00,true,2026-01-18T09:00:00+00:00
+PROD-1015,Botanical Repair Hair Mask,Beauty,Haircare,Botanica,34.00,11.00,true,2026-01-19T09:00:00+00:00
+PROD-1016,27-Inch IPS QHD Monitor,Electronics,Displays,ViewCraft,329.00,185.00,true,2026-01-20T09:00:00+00:00
+PROD-1017,Smart Fitness GPS Watch,Electronics,Wearables,PulseTrack,249.00,130.00,true,2026-01-21T09:00:00+00:00
+PROD-1018,Ceramic Pour-Over Kettle,Home & Kitchen,Coffee,FellowBrew,74.00,31.00,true,2026-01-22T09:00:00+00:00
+PROD-1019,Trail Running Cushioned Shoes,Sports,Footwear,AeroStride,142.00,64.00,true,2026-01-23T09:00:00+00:00
+PROD-1020,Mineral Daily Sunscreen SPF50,Beauty,Skincare,SolShield,29.00,9.50,true,2026-01-24T09:00:00+00:00
+PROD-BAD-999,Invalid Price Item,Electronics,Audio,BadBrand,-15.00,10.00,true,2026-06-15T00:00:00+00:00
